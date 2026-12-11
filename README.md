@@ -1,5 +1,15 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="subagent-gate hero banner" src="assets/banner-dark.svg" width="100%">
+</picture>
+
+<br/>
+
+<img src="assets/logo.svg" alt="subagent-gate logo" width="64" height="64" />
+
 # subagent-gate
 
 **Zero-dependency PreToolUse policy gate for Claude Code subagent spawns.**

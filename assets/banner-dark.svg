@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="subagent-gate obsidian-nile hero banner">
+  <defs>
+    <pattern id="grid-dark" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#20252E" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="400" rx="14" fill="#0D1013"/>
+  <rect width="1200" height="400" rx="14" fill="url(#grid-dark)" opacity="0.55"/>
+  <rect x="1" y="1" width="1198" height="398" rx="14" fill="none" stroke="#343B46" stroke-width="1.5"/>
+
+  <!-- Left brand block -->
+  <g transform="translate(56, 64)">
+    <rect x="0" y="0" width="64" height="64" rx="12" fill="#16191F" stroke="#343B46" stroke-width="1.5"/>
+    <path d="M17 47V26c0-8.284 6.716-15 15-15s15 6.716 15 15v21" fill="none" stroke="#ECE4D6" stroke-width="3" stroke-linecap="round"/>
+    <rect x="28" y="27" width="8" height="12" rx="4" fill="#E3A44E"/>
+    <circle cx="32" cy="11" r="2.8" fill="#E3A44E"/>
+
+    <text x="82" y="29" fill="#ECE4D6" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5">subagent-gate</text>
+    <text x="82" y="54" fill="#B8B0A4" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16">Zero-dependency PreToolUse policy gate for Claude Code</text>
+
+    <text x="0" y="114" fill="#ECE4D6" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="600">Stop paying frontier prices for a 2-second grep.</text>
+    <text x="0" y="144" fill="#B8B0A4" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15">Enforces explicit model, effort, and lean subagent_type before spawn.</text>
+    <text x="0" y="168" fill="#B8B0A4" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15">Fail-open by design. Offline by default. Ed25519-signed updates.</text>
+
+    <!-- Metric pills -->
+    <g transform="translate(0, 206)">
+      <rect x="0" y="0" width="132" height="32" rx="16" fill="#16191F" stroke="#343B46" stroke-width="1"/>
+      <text x="66" y="21" text-anchor="middle" fill="#E3A44E" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="13" font-weight="600">0 dependencies</text>
+
+      <rect x="144" y="0" width="128" height="32" rx="16" fill="#16191F" stroke="#343B46" stroke-width="1"/>
+      <text x="208" y="21" text-anchor="middle" fill="#8BB593" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="13" font-weight="600">66 / 66 tests</text>
+
+      <rect x="284" y="0" width="126" height="32" rx="16" fill="#16191F" stroke="#343B46" stroke-width="1"/>
+      <text x="347" y="21" text-anchor="middle" fill="#ECE4D6" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="13" font-weight="600">Node &gt;= 20 ESM</text>
+    </g>
+  </g>
+
+  <!-- Right live gate card -->
+  <g transform="translate(650, 56)">
+    <rect x="0" y="0" width="494" height="288" rx="12" fill="#16191F" stroke="#343B46" stroke-width="1.5"/>
+    <line x1="0" y1="42" x2="494" y2="42" stroke="#343B46" stroke-width="1"/>
+    <circle cx="22" cy="21" r="5" fill="#E88B7D"/>
+    <circle cx="40" cy="21" r="5" fill="#E3A44E"/>
+    <circle cx="58" cy="21" r="5" fill="#8BB593"/>
+    <text x="80" y="25" fill="#B8B0A4" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="12">PreToolUse  -&gt;  subagent-gate gate</text>
+
+    <text x="22" y="74" fill="#B8B0A4" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="12">// 1. Unbounded Agent() spawn intercepted</text>
+    <text x="22" y="96" fill="#ECE4D6" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="13">{"tool":"Agent","prompt":"grep verifyJwt"}</text>
+
+    <rect x="20" y="114" width="454" height="64" rx="8" fill="#20252E" stroke="#E88B7D" stroke-width="1"/>
+    <text x="34" y="138" fill="#E88B7D" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="12.5" font-weight="700">DENIED (0 tokens spent)</text>
+    <text x="34" y="160" fill="#ECE4D6" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="12">Missing explicit model, effort, subagent_type</text>
+
+    <rect x="20" y="192" width="454" height="72" rx="8" fill="#20252E" stroke="#8BB593" stroke-width="1"/>
+    <text x="34" y="216" fill="#8BB593" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="12.5" font-weight="700">SUGGESTED RETRY PATCH</text>
+    <text x="34" y="238" fill="#E3A44E" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="12">{"model":"haiku","effort":"low",</text>
+    <text x="34" y="255" fill="#E3A44E" font-family="JetBrains Mono, Cascadia Code, monospace" font-size="12"> "subagent_type":"Explore"}</text>
+  </g>
+</svg>
