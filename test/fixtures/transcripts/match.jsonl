@@ -1,0 +1,1 @@
+{"agentId":"agent-match-1","type":"assistant","message":{"model":"claude-haiku-4-5-20251001","usage":{"input_tokens":1200,"output_tokens":300}},"effort":"low"}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "subagent-gate routing policy",
+  "type": "object",
+  "required": ["version", "verifiedAt", "maxAgeDays", "tiers", "classes"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "preset": { "type": "string", "minLength": 1 },
+    "verifiedAt": { "type": "string", "minLength": 10 },
+    "maxAgeDays": { "type": "integer", "minimum": 1, "maximum": 365 },
+    "manifestUrl": { "type": "string", "minLength": 8 },
+    "tiers": {
+      "type": "object",
+      "required": ["cheap", "mid", "top"],
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "properties": {
+        "cheap": { "type": "string", "minLength": 1 },
+        "mid": { "type": "string", "minLength": 1 },
+        "top": { "type": "string", "minLength": 1 }
+      }
+    },
+    "classes": {
+      "type": "object",
+      "required": ["read-only", "work"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tier", "effort", "agentType"],
+        "additionalProperties": false,
+        "properties": {
+          "tier": { "type": "string", "minLength": 1 },
+          "effort": { "type": "string", "minLength": 1 },
+          "agentType": { "type": "string", "minLength": 1 },
+          "alt": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "readOnlyKeywords": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "writeKeywords": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "allowList": {
+      "type": "array",
+      "items": { "type": ["string", "object"] }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "write-intent overrides read-only: find the bug and fix it",
+    "payload": { "tool_name": "Agent", "tool_input": { "model": "sonnet", "effort": "medium", "subagent_type": "general-purpose", "prompt": "find the bug and fix it" } },
+    "expectClass": "work",
+    "expectAllow": true
+  },
+  {
+    "name": "pure read-only with general-purpose denied",
+    "payload": { "tool_name": "Agent", "tool_input": { "model": "haiku", "effort": "low", "subagent_type": "general-purpose", "prompt": "search repo" } },
+    "expectClass": "read-only",
+    "expectAllow": false
+  },
+  {
+    "name": "allow-listed subagent_type passes even without model/effort",
+    "payload": { "tool_name": "Agent", "tool_input": { "subagent_type": "trusted-custom-worker", "prompt": "search repo" } },
+    "policyOverride": { "allowList": ["trusted-custom-worker"] },
+    "expectClass": "read-only",
+    "expectAllow": true
+  },
+  {
+    "name": "allow-listed descriptionPrefix passes",
+    "payload": { "tool_name": "Agent", "tool_input": { "description": "ci-probe: check version", "prompt": "read status" } },
+    "policyOverride": { "allowList": [{ "descriptionPrefix": "ci-probe:" }] },
+    "expectClass": "read-only",
+    "expectAllow": true
+  }
+]

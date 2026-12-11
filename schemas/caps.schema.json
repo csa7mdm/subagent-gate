@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "subagent-gate capabilities probe output",
+  "type": "object",
+  "required": ["ccVersion", "os", "keysSeen", "effortSupported", "firstSeen"],
+  "additionalProperties": false,
+  "properties": {
+    "ccVersion": { "type": ["string", "null"] },
+    "os": { "type": "string", "minLength": 1 },
+    "keysSeen": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "effortSupported": { "type": "boolean" },
+    "firstSeen": { "type": ["string", "null"] }
+  }
+}

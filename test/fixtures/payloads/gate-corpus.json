@@ -1,0 +1,53 @@
+[
+  {
+    "name": "missing model -> deny",
+    "payload": { "tool_name": "Agent", "tool_input": { "effort": "low", "subagent_type": "mapper", "prompt": "search files" } },
+    "caps": { "effortSupported": true },
+    "expectAllow": false,
+    "expectMissing": ["model"]
+  },
+  {
+    "name": "missing effort with effortSupported=true -> deny",
+    "payload": { "tool_name": "Agent", "tool_input": { "model": "haiku", "subagent_type": "mapper", "prompt": "search files" } },
+    "caps": { "effortSupported": true },
+    "expectAllow": false,
+    "expectMissing": ["effort"]
+  },
+  {
+    "name": "missing effort with effortSupported=false -> allow",
+    "payload": { "tool_name": "Agent", "tool_input": { "model": "haiku", "subagent_type": "mapper", "prompt": "search files" } },
+    "caps": { "effortSupported": false },
+    "expectAllow": true
+  },
+  {
+    "name": "general-purpose on read-only -> deny",
+    "payload": { "tool_name": "Agent", "tool_input": { "model": "haiku", "effort": "low", "subagent_type": "general-purpose", "prompt": "search the repo for config files" } },
+    "caps": { "effortSupported": true },
+    "expectAllow": false,
+    "expectMissing": ["lean subagent_type"]
+  },
+  {
+    "name": "haiku+low+mapper read-only -> allow",
+    "payload": { "tool_name": "Agent", "tool_input": { "model": "haiku", "effort": "low", "subagent_type": "mapper", "prompt": "search files" } },
+    "caps": { "effortSupported": true },
+    "expectAllow": true
+  },
+  {
+    "name": "unknown future model name -> allow",
+    "payload": { "tool_name": "Agent", "tool_input": { "model": "claude-9-hyper-2030", "effort": "low", "subagent_type": "mapper", "prompt": "list files" } },
+    "caps": { "effortSupported": true },
+    "expectAllow": true
+  },
+  {
+    "name": "unknown non-Agent tool -> allow",
+    "payload": { "tool_name": "Read", "tool_input": { "file_path": "README.md" } },
+    "caps": { "effortSupported": true },
+    "expectAllow": true
+  },
+  {
+    "name": "missing tool_input -> fail-open allow",
+    "payload": { "tool_name": "Agent" },
+    "caps": { "effortSupported": true },
+    "expectAllow": true
+  }
+]

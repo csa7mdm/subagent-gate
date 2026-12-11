@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a bug in subagent-gate
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor_report
+    attributes:
+      label: Sanitized doctor --report output
+      description: Run subagent-gate doctor --report and paste the sanitized markdown block here.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Minimal command or payload (remove any secrets or private paths).
+    validations:
+      required: false

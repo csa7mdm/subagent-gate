@@ -1,0 +1,28 @@
+name: Capability Probe
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions: read-all
+
+jobs:
+  probe:
+    if: ${{ vars.ENABLE_PROBE == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+
+      - name: Run keys-only probe check
+        env:
+          CLAUDE_CODE_VERSION: ${{ vars.CLAUDE_CODE_VERSION || 'unknown' }}
+        run: |
+          echo '{"tool_name":"Agent","tool_input":{"description":"probe","prompt":"probe"}}' | node bin/cli.mjs probe --json > probe-out.json
+          cat probe-out.json

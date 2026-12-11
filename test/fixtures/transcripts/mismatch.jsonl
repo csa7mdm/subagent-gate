@@ -1,0 +1,1 @@
+{"agentId":"agent-mismatch-1","type":"assistant","message":{"model":"claude-opus-4-6","usage":{"input_tokens":4000,"output_tokens":900}},"effort":"high"}

@@ -1,0 +1,25 @@
+name: Verified On
+description: Report a platform where subagent-gate tests and doctor checks pass
+labels: ["verified-on"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: OS and Architecture
+      placeholder: "e.g. macOS 15 arm64, Linux x64, Windows 11 x64"
+    validations:
+      required: true
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js Version
+      placeholder: "e.g. v22.12.0"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor_report
+    attributes:
+      label: Sanitized doctor --report output
+      description: Paste output from subagent-gate doctor --report (no private paths or secrets)
+    validations:
+      required: true

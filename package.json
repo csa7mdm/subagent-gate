@@ -1,0 +1,37 @@
+{
+  "name": "subagent-gate",
+  "version": "0.1.0",
+  "description": "Zero-dependency PreToolUse policy gate for Claude Code subagent spawns",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "subagent-gate": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "presets/",
+    "schemas/",
+    "docs/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "dup-check": "node scripts/dup-check.mjs",
+    "leak-guard": "node scripts/leak-guard.mjs",
+    "check-workflows": "node scripts/check-workflows.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "subagent",
+    "hooks",
+    "pretooluse",
+    "policy-gate",
+    "ai-agents"
+  ]
+}

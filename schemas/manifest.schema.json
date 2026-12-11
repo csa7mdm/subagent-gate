@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "subagent-gate signed update manifest",
+  "type": "object",
+  "required": ["version", "issuedAt", "expiresAt", "tiers", "signature"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "minLength": 5 },
+    "issuedAt": { "type": "string", "minLength": 10 },
+    "expiresAt": { "type": "string", "minLength": 10 },
+    "tiers": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minEffortVersion": { "type": "string", "minLength": 5 },
+        "knownKeys": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "signature": { "type": "string", "minLength": 16 }
+  }
+}

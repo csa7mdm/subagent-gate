@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "preset": "quality",
+  "verifiedAt": "2026-12-10",
+  "maxAgeDays": 14,
+  "tiers": {
+    "cheap": "sonnet",
+    "mid": "sonnet",
+    "top": "opus"
+  },
+  "classes": {
+    "read-only": { "tier": "cheap", "effort": "low", "agentType": "Explore", "alt": "mapper" },
+    "work": { "tier": "mid", "effort": "high", "agentType": "general-purpose" },
+    "design": { "tier": "top", "effort": "high", "agentType": "Plan" }
+  },
+  "readOnlyKeywords": [
+    "search", "find", "grep", "read", "list", "triage",
+    "summarize", "summarise", "scan", "locate", "map", "inventory"
+  ],
+  "writeKeywords": [
+    "fix", "edit", "implement", "write", "build", "create",
+    "refactor", "patch", "change", "update", "commit", "test", "delete"
+  ],
+  "allowList": []
+}

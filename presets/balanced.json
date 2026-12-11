@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "preset": "balanced",
+  "verifiedAt": "2026-12-10",
+  "maxAgeDays": 14,
+  "tiers": {
+    "cheap": "haiku",
+    "mid": "sonnet",
+    "top": "opus"
+  },
+  "classes": {
+    "read-only": { "tier": "cheap", "effort": "low", "agentType": "mapper", "alt": "Explore" },
+    "work": { "tier": "mid", "effort": "medium", "agentType": "general-purpose" },
+    "design": { "tier": "top", "effort": "high", "agentType": "Plan" }
+  },
+  "readOnlyKeywords": [
+    "search", "find", "grep", "read", "list", "triage",
+    "summarize", "summarise", "scan", "locate", "map", "inventory"
+  ],
+  "writeKeywords": [
+    "fix", "edit", "implement", "write", "build", "create",
+    "refactor", "patch", "change", "update", "commit", "test", "delete"
+  ],
+  "allowList": []
+}

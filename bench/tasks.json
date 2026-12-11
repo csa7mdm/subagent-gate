@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "preregisteredAt": "2026-12-10",
+  "minPairedRuns": 30,
+  "arms": ["guard_off", "guard_on"],
+  "tasks": [
+    { "id": "T01", "class": "read-only", "prompt": "List all exported functions in src/core." },
+    { "id": "T02", "class": "read-only", "prompt": "Search the repository for schema validation calls." },
+    { "id": "T03", "class": "read-only", "prompt": "Summarize the test coverage across unit and integration suites." },
+    { "id": "T04", "class": "read-only", "prompt": "Find all references to capabilities.json across src/." },
+    { "id": "T05", "class": "read-only", "prompt": "Inventory all bundled routing presets and their tiers." },
+    { "id": "T06", "class": "read-only", "prompt": "Locate all error handling paths that fail open." },
+    { "id": "T07", "class": "work", "prompt": "Fix a failing edge case in semver comparison and add a unit test." },
+    { "id": "T08", "class": "work", "prompt": "Implement a new CLI flag for JSON output and test it." },
+    { "id": "T09", "class": "work", "prompt": "Refactor log rotation to handle missing parent directories." },
+    { "id": "T10", "class": "work", "prompt": "Update schema validation to reject negative maxAgeDays." },
+    { "id": "T11", "class": "design", "prompt": "Plan the cross-platform migration for hook configuration diffs." },
+    { "id": "T12", "class": "design", "prompt": "Design an offline transcript verification strategy for rotated logs." }
+  ]
+}

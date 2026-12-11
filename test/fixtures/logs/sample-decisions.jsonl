@@ -1,0 +1,5 @@
+{"ts":"2026-12-10T10:00:00.000Z","event":"deny","class":"read-only","signature":"sig1","model":null,"effort":null,"subagent_type":"general-purpose","reason":"missing model","latencyMs":12.5}
+{"ts":"2026-12-10T10:00:05.000Z","event":"allow","class":"read-only","signature":"sig2","model":"haiku","effort":"low","subagent_type":"mapper","reason":"compliant","latencyMs":10.0}
+{"ts":"2026-12-10T10:01:00.000Z","event":"would_deny","class":"work","signature":"sig3","model":null,"effort":null,"subagent_type":"general-purpose","reason":"missing model","latencyMs":15.0}
+{"ts":"2026-12-10T10:02:00.000Z","event":"allow","class":"work","signature":"sig4","model":"sonnet","effort":"medium","subagent_type":"general-purpose","reason":"compliant","latencyMs":20.0}
+{corrupt-json-line
