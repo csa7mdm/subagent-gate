@@ -19,6 +19,9 @@
     "subagent-gate": "bin/cli.mjs"
   },
   "files": [
+    ".claude-plugin/",
+    "hooks/",
+    "assets/",
     "bin/",
     "src/",
     "presets/",

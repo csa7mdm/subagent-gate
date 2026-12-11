@@ -1,0 +1,20 @@
+{
+  "name": "subagent-gate",
+  "version": "0.1.0",
+  "description": "Zero-dependency PreToolUse policy gate for Claude Code subagent spawns. Enforces explicit model, effort, and lean subagent_type before spawn; fails open by design.",
+  "author": {
+    "name": "Ahmed Mustafa",
+    "url": "https://github.com/csa7mdm"
+  },
+  "homepage": "https://github.com/csa7mdm/subagent-gate",
+  "repository": "https://github.com/csa7mdm/subagent-gate",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "hooks",
+    "pretooluse",
+    "subagent",
+    "policy-gate",
+    "cost-control"
+  ]
+}

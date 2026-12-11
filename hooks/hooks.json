@@ -1,0 +1,16 @@
+{
+  "description": "PreToolUse policy gate enforcing explicit model, effort, and lean subagent_type on Claude Code Agent spawns.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/cli.mjs\" gate"
+          }
+        ]
+      }
+    ]
+  }
+}
