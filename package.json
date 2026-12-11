@@ -2,6 +2,14 @@
   "name": "subagent-gate",
   "version": "0.1.0",
   "description": "Zero-dependency PreToolUse policy gate for Claude Code subagent spawns",
+  "homepage": "https://github.com/csa7mdm/subagent-gate#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/csa7mdm/subagent-gate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/csa7mdm/subagent-gate/issues"
+  },
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -17,6 +25,7 @@
     "schemas/",
     "docs/",
     "README.md",
+    "SECURITY.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
@@ -32,6 +41,10 @@
     "hooks",
     "pretooluse",
     "policy-gate",
-    "ai-agents"
+    "ai-agents",
+    "llm-cost-control",
+    "developer-tools",
+    "zero-dependency",
+    "nodejs"
   ]
 }

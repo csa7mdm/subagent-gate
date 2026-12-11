@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new routing rule, adapter, or CLI capability
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What subagent routing or verification gap are you hitting?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the expected CLI flag, policy field, or adapter behavior.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints check
+      options:
+        - label: Compatible with zero runtime dependencies (Node.js >= 20 built-ins only)
+        - label: Preserves offline-first and fail-open guarantees
