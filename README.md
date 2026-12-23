@@ -22,6 +22,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](package.json)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+[![GitHub stars](https://img.shields.io/github/stars/csa7mdm/subagent-gate?style=flat-square&color=eab308&logo=github)](https://github.com/csa7mdm/subagent-gate/stargazers)
 
 [30-Second Quickstart](#30-second-quickstart) · [How It Works](#how-it-works) · [Honest Benchmarks](#honest-numbers-and-trade-offs) · [CLI Reference](#cli-reference) · [Security](SECURITY.md) · [One-Pager](docs/ONE-PAGER.md)
 
@@ -114,6 +115,8 @@ node bin/cli.mjs doctor
 ```
 
 Want to observe before enforcing? Pass `--dry-run` to `gate` to log what *would* have been denied, or `--explain` to inspect why a prompt was classified as read-only vs write work.
+
+> **Using subagent-gate in Claude Code?** If it caught an expensive default spawn, a [GitHub star](https://github.com/csa7mdm/subagent-gate/stargazers) helps other Claude Code users discover it (and [open an issue](https://github.com/csa7mdm/subagent-gate/issues/new) if a hook edge case slips through).
 
 ---
 
