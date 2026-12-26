@@ -1,13 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseTranscriptFile,
   classifyVerification,
   modelMatches,
   effortMatches,
+  verifyTranscripts,
 } from '../../src/core/transcript.mjs';
-import { REPO_ROOT } from '../lib/harness.mjs';
+import { appendLogEntry } from '../../src/core/log.mjs';
+import { REPO_ROOT, makeTempDir, buildFakeTranscript } from '../lib/harness.mjs';
 
 const FIXTURES = path.join(REPO_ROOT, 'test', 'fixtures', 'transcripts');
 
@@ -64,4 +67,55 @@ test('classifyVerification separates match, mismatch, and unknown without guessi
     classifyVerification({ model: null, effort: null }, { model: 'claude-haiku-4-5-20251001', effort: 'low' }),
     'unknown',
   );
+});
+
+test('verifyTranscripts skips malformed JSONL transcript lines gracefully without crashing', () => {
+  const tmp = makeTempDir();
+  try {
+    const subDir = path.join(tmp.dir, 'proj', 'sess1', 'subagents');
+    fs.mkdirSync(subDir, { recursive: true });
+    const logPath = path.join(tmp.dir, 'decisions.jsonl');
+
+    appendLogEntry(logPath, { event: 'allow', model: 'haiku', effort: 'low', signature: 'sig-mixed' });
+    appendLogEntry(logPath, { event: 'allow', model: 'haiku', effort: 'low', signature: 'sig-corrupt' });
+
+    // Mixed valid and malformed lines (bad JSON, JSON primitives, arrays)
+    const mixedContent = [
+      '{not valid json',
+      'null',
+      '[1, 2, 3]',
+      '"plain string"',
+      buildFakeTranscript([
+        { agentId: 'a-mixed', signature: 'sig-mixed', message: { model: 'claude-haiku-4-5-20251001' }, effort: 'low' },
+      ]).trimEnd(),
+      '{"type":"assistant","message":',
+    ].join('\n') + '\n';
+    fs.writeFileSync(path.join(subDir, '01-mixed.jsonl'), mixedContent, 'utf8');
+
+    // Entirely malformed transcript file (fail-open -> unknown, no crash)
+    fs.writeFileSync(
+      path.join(subDir, '02-corrupt.jsonl'),
+      '{broken\nnot-json\n42\n[]\n',
+      'utf8',
+    );
+
+    const parsedMixed = parseTranscriptFile(path.join(subDir, '01-mixed.jsonl'));
+    assert.equal(parsedMixed.ok, true);
+    assert.equal(parsedMixed.validLines, 1);
+    assert.equal(parsedMixed.truncatedLines, 5);
+    assert.equal(parsedMixed.served.model, 'claude-haiku-4-5-20251001');
+    assert.equal(parsedMixed.served.effort, 'low');
+
+    const report = verifyTranscripts({ dir: tmp.dir, logPath });
+    assert.equal(report.checked, 2);
+    assert.equal(report.matched, 1);
+    assert.equal(report.mismatched, 0);
+    assert.equal(report.unknown, 1);
+    assert.equal(report.items[0].id, 'a-mixed');
+    assert.equal(report.items[0].status, 'match');
+    assert.equal(report.items[1].id, '02-corrupt');
+    assert.equal(report.items[1].status, 'unknown');
+  } finally {
+    tmp.cleanup();
+  }
 });
